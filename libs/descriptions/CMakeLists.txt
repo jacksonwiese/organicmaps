@@ -4,6 +4,8 @@ set(SRC
   header.hpp
   loader.cpp
   loader.hpp
+  places_wiki.cpp
+  places_wiki.hpp
   serdes.hpp
 )
 

@@ -29,6 +29,7 @@
 #include "drape/drape_global.hpp"
 
 #include "descriptions/loader.hpp"
+#include "descriptions/places_wiki.hpp"
 
 #include "indexer/categories_holder.hpp"
 #include "indexer/classificator.hpp"
@@ -336,6 +337,7 @@ Framework::Framework(FrameworkParams const & params, bool loadMaps)
                      m_routingManager.RoutingSession())
   , m_lastReportedCountry(kInvalidCountryId)
   , m_descriptionsLoader(std::make_unique<descriptions::Loader>(m_featuresFetcher.GetDataSource()))
+  , m_placesWiki(std::make_unique<descriptions::PlacesWiki>())
   , m_selectionProcessor(*this)
 {
   // Editor should be initialized from the main thread to set its ThreadChecker.

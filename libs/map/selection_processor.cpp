@@ -8,6 +8,7 @@
 #include "storage/country_info_getter.hpp"
 
 #include "descriptions/loader.hpp"
+#include "descriptions/places_wiki.hpp"
 
 #include "indexer/feature.hpp"
 #include "indexer/feature_algo.hpp"
@@ -60,6 +61,8 @@ void SelectionProcessor::FillDescriptions(FeatureType & ft, place_page::Info & i
   auto const langPriority = feature::GetDescriptionLangPriority(regionData, deviceLang);
 
   std::string wikiDescription = m_fw.m_descriptionsLoader->GetWikiDescription(ft.GetID(), langPriority);
+  if (wikiDescription.empty())
+    wikiDescription = m_fw.m_placesWiki->GetDescription(ft.GetMetadata(feature::Metadata::FMD_WIKIPEDIA));
   if (!wikiDescription.empty())
   {
     info.SetWikiDescription(std::move(wikiDescription));

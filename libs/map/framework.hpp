@@ -78,7 +78,8 @@ class CountryInfoReader;
 namespace descriptions
 {
 class Loader;
-}
+class PlacesWiki;
+}  // namespace descriptions
 
 /// Uncomment line to make fixed position settings and
 /// build version for screenshots.
@@ -489,6 +490,7 @@ private:
   TrackRecordingUpdateHandler m_trackRecordingUpdateHandler;
 
   std::unique_ptr<descriptions::Loader> m_descriptionsLoader;
+  std::unique_ptr<descriptions::PlacesWiki> m_placesWiki;
   SelectionProcessor m_selectionProcessor;
 
   struct RouteTransitSelection
